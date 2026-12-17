@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miles Apart, Sparks On 💋</title>
+<meta name="claude:search" content="A two-player long-distance couples game played over a video call. Take turns picking Truth, Dare or Surprise across five flirty-to-heartfelt levels, with branching questions, voice-note and photo challenges, and skip buttons. Pink and red romantic look with floating hearts. Similar to a truth-or-dare or couples question game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg1:#fff0f3;--bg2:#ffc2d1;--card:#ffffffcc;--ink:#4a1020;--muted:#8a4a5c;--acc:#e11d48;--acc2:#ff6b8b;--line:#f9a8bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0a14;--bg2:#5a1230;--card:#3d1220cc;--ink:#ffe4ea;--muted:#f4a9bd;--acc:#ff4d79;--acc2:#ff8fab;--line:#7a2a45}}
+:root[data-theme="dark"]{--bg1:#2a0a14;--bg2:#5a1230;--card:#3d1220cc;--ink:#ffe4ea;--muted:#f4a9bd;--acc:#ff4d79;--acc2:#ff8fab;--line:#7a2a45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-color:var(--bg1);display:flex;justify-content:center;overflow-x:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#hearts span{position:absolute;bottom:-40px;opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#hearts{display:none}}
+main{position:relative;z-index:1;width:100%;max-width:520px;padding:18px 18px 40px}
+h1,h2{font-family:"Dancing Script",Georgia,cursive;margin:.2em 0;color:var(--acc);line-height:1.1}
+h1{font-size:2.6rem;text-align:center}h2{font-size:2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;backdrop-filter:blur(8px);box-shadow:0 10px 30px #e11d4826;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+p{line-height:1.55}.muted{color:var(--muted)}.c{text-align:center}
+.q{font-size:1.25rem;font-weight:800;line-height:1.45;margin:14px 0}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);background:#e11d4818;border-radius:99px;padding:4px 12px}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:99px;padding:13px 22px;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 16px #e11d4840;transition:transform .15s}
+button:active{transform:scale(.96)}
+button.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.opt:hover{border-color:var(--acc)}
+input{width:100%;font:inherit;padding:12px 16px;margin:6px 0 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+label{font-weight:800;font-size:.85rem;color:var(--muted)}
+.bar{display:flex;gap:6px;margin:4px 0 16px}
+.bar i{flex:1;height:6px;border-radius:9px;background:var(--line)}.bar i.on{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.who{font-weight:800;color:var(--acc);font-size:1.05rem}
+.big{font-size:3rem;text-align:center}
+</style>
+<style>
+:root:root:root{--bg1:#12040a;--bg2:#2a0a16;--card:#1c060eb0;--ink:#ffe9ee;--muted:#f2a9bc;--acc:#ff4d79;--acc2:#ff8a5c;--line:#7a2a45}
+body{background:#0b0307}
+#scene{position:fixed;inset:0;z-index:0;background:#0b0307}
+#scene svg{display:block;width:100%;height:100%}
+#hearts span{opacity:.3}
+.card{backdrop-filter:blur(3px);box-shadow:0 0 40px #ff2d5a33,0 10px 30px #000a;border-color:#a3314f}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .2s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1,1) skewX(-3deg)}to{transform:scale(.86,1.14) skewX(3deg)}}
+.gl{animation:gl 1.3s ease-in-out infinite alternate}
+@keyframes gl{from{opacity:.6}to{opacity:1}}
+.rn{stroke:#a9c4ff;stroke-width:1.2;opacity:.5;animation:rn .9s linear infinite}
+@keyframes rn{from{transform:translateY(-70px)}to{transform:translateY(360px)}}
+.neon{animation:nn 4s steps(1) infinite}
+@keyframes nn{0%,92%,96%{opacity:1}94%,98%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.fl,.gl,.rn,.neon{animation:none}}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#220817"/><stop offset="1" stop-color="#090206"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a38"/><stop offset="1" stop-color="#3b2650"/></linearGradient>
+<linearGradient id="bed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a1230"/><stop offset="1" stop-color="#3a0714"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffb347" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".88"/></radialGradient>
+<clipPath id="win"><rect x="85" y="80" width="230" height="318" rx="4"/></clipPath>
+<filter id="blur"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect width="400" height="800" fill="url(#wall)"/>
+<rect x="78" y="72" width="244" height="334" rx="6" fill="#2a0c18"/>
+<g clip-path="url(#win)">
+<rect x="85" y="80" width="230" height="330" fill="url(#sky)"/>
+<g fill="#0a0510"><rect x="85" y="330" width="30" height="80"/><rect x="118" y="300" width="26" height="110"/><rect x="148" y="340" width="34" height="70"/><rect x="240" y="310" width="30" height="100"/><rect x="274" y="335" width="42" height="75"/></g>
+<g fill="#ffd27a" opacity=".7"><rect x="124" y="312" width="4" height="5"/><rect x="132" y="330" width="4" height="5"/><rect x="248" y="322" width="4" height="5"/><rect x="256" y="345" width="4" height="5"/><rect x="284" y="350" width="4" height="5"/><rect x="95" y="345" width="4" height="5"/></g>
+<g id="rain"></g>
+<g fill="#050105">
+<circle cx="172" cy="255" r="21"/><circle cx="194" cy="256" r="3.5"/>
+<path d="M112 410C116 338 146 308 172 290C190 298 202 312 206 332L206 410Z"/>
+<path d="M214 244C204 212 256 204 264 254C270 300 258 332 272 356L240 346Z"/>
+<circle cx="229" cy="257" r="20"/><circle cx="208" cy="259" r="3"/>
+<path d="M194 410C196 340 214 308 230 294C250 305 284 320 290 410Z"/>
+</g>
+<path d="M85 80H315V410H85Z" fill="#ff7a3c" opacity=".08"/>
+</g>
+<rect x="70" y="402" width="260" height="10" fill="#1c0912"/>
+<path d="M78 60C102 150 60 250 80 412L0 412L0 60Z" fill="#5c0f24"/><path d="M322 60C298 150 340 250 320 412L400 412L400 60Z" fill="#5c0f24"/>
+<g class="neon" transform="translate(150 445)"><g filter="url(#blur)" opacity=".9"><path id="lp" d="M0 22C12 4 28 0 50 12C72 0 88 4 100 22C80 52 20 52 0 22Z" fill="#ff1744"/></g>
+<path d="M0 22C12 4 28 0 50 12C72 0 88 4 100 22C80 52 20 52 0 22Z" fill="none" stroke="#ff6b8b" stroke-width="3"/><path d="M4 22C34 28 66 28 96 22" fill="none" stroke="#ff6b8b" stroke-width="2.5"/></g>
+<rect x="0" y="705" width="400" height="95" fill="#090206"/>
+<path d="M-10 505H215V575H-10Z" fill="#190a10"/>
+<ellipse cx="60" cy="560" rx="48" ry="16" fill="#f0c9cd" opacity=".55"/><ellipse cx="150" cy="560" rx="48" ry="16" fill="#f0c9cd" opacity=".45"/>
+<path d="M-10 575H225L238 712H-10Z" fill="url(#bed)"/>
+<path d="M-10 610C60 622 150 600 232 626" fill="none" stroke="#ff6b8b" stroke-opacity=".35" stroke-width="3"/>
+<g fill="#d41f4a"><circle cx="70" cy="650" r="5"/><circle cx="104" cy="668" r="4"/><circle cx="150" cy="640" r="5"/><circle cx="40" cy="690" r="4"/><circle cx="190" cy="680" r="4"/></g>
+<ellipse cx="330" cy="650" rx="64" ry="13" fill="#2f1019"/><rect x="326" y="660" width="8" height="64" fill="#1a0810"/><ellipse cx="330" cy="728" rx="26" ry="6" fill="#1a0810"/>
+<ellipse cx="296" cy="648" rx="16" ry="4" fill="#f5e6e6" opacity=".3"/><ellipse cx="366" cy="648" rx="16" ry="4" fill="#f5e6e6" opacity=".3"/>
+<g stroke="#e9b8c4" fill="#a3153a" opacity=".85"><path d="M288 618L300 618L296 634L292 634Z"/><path d="M358 618L370 618L366 634L362 634Z"/><path d="M294 634V646M364 634V646" fill="none"/></g>
+<g id="cds"></g>
+<rect width="400" height="800" fill="url(#vig)"/></svg></div>
+<div id="hearts" aria-hidden="true"></div>
+<main><div id="app"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const L=[
+{n:"Make Me Blush",e:"🌸",
+ T:["What’s one thing I do that makes you secretly smile at your phone?","When did you first realize you liked me?","What’s the cutest thing I’ve ever said to you?","What’s your favourite thing about my voice?","What do you do right after we hang up?","Which of my messages have you re-read more than once?"],
+ D:["Say “I miss you” in the most dramatic way possible.","Give your partner a compliment in a whisper.","Send a blushing selfie, no filter allowed.","Sing one line of a love song to the camera."],
+ B:{q:"If I were beside you right now, what would you want?",o:[["💋","Kiss me.","Tell me exactly where you’d want that first kiss."],["🫂","Hold me tightly.","How long would you hold on before letting go? Be honest."],["😏","Tease me.","Describe your favourite way to tease me."],["🌙","Cuddle and talk all night.","What’s the first thing we’d talk about, curled up together?"]]}},
+{n:"The Teasing Begins",e:"😏",
+ T:["If I whispered something naughty-but-sweet on our next call, would you blush or tease me back?","What’s the most flirty thing you’ve wanted to text me but didn’t?","What do you notice first when I turn on the camera?","What outfit of mine do you secretly love?","Rate my flirting from 1 to 10, then tell me how to improve.","What’s one compliment you’d love to hear from me more often?","Where would you want me to kiss you first: neck, cheek, forehead or lips? Why there?","What’s the most tempting thing you’ve imagined me whispering in your ear?","Which part of me do you think about the most when we’re apart?"],
+ D:["Give me your best “smouldering” look for 5 seconds.","Say my name the way you’d say it if I were next to you.","Send a voice note saying something sweet and a little bold.","Wink at the camera and hold it. No laughing.","Bite your lip, say my name slowly, and don’t laugh.","Describe your favourite spot for a kiss while holding my gaze."],
+ B:{q:"I’m about to flirt with you. How do you react?",o:[["😳","Blush and hide","Describe what your face is doing right now. No hiding."],["😈","Flirt right back","Go on, then. One line to make me melt."],["🙈","Change the subject","Too late. Tell me what you’re actually thinking."],["😘","Blow a kiss","Now tell me where that kiss is going."]]}},
+{n:"After Midnight",e:"🌙",
+ T:["What’s the one thought about us that keeps you awake at night?","What do you wish we could do together right this minute?","What’s a moment with me you replay in your head?","What does missing me feel like for you?","If tonight had no distance, how would it go?","What’s your favourite memory of us so far?","What’s your fantasy right now, if I were with you tonight?","If I were next to you in bed right now, what would you want me to do first?","Where do you want me to kiss you the most, and how slowly?","What would you whisper to me in the dark?"],
+ D:["Tell me something you’ve never said on a call.","Describe our dream night in, in exactly three sentences.","Whisper a goodnight message like I’m right beside you.","Close your eyes and tell me what you imagine we’re doing.","Tell me exactly where you’d want my kiss tonight and how long it would last.","Whisper the most tempting thing you can think of, in your sexiest voice."],
+ B:{q:"It’s 2 a.m. and neither of us can sleep. What do we do?",o:[["📞","Stay on call till sunrise","What would we talk about when everything else is quiet?"],["🎶","Share a playlist","Which song is the one that always makes you think of me?"],["✍️","Write each other letters","Start it now. First line, out loud."],["🍫","Midnight snack run","What are we getting, and who’s sharing?"]]}},
+{n:"When We Finally Meet",e:"🚪",
+ T:["Imagine I suddenly appeared at your door. What’s the first thing you’d do?","What will you say first when you see me in person?","Where do you want our first date to be?","What’s the first thing you’ll do after that first hug?","What do you think will feel strangest about finally being together?","What small thing are you most looking forward to doing with me?","Situation: it’s our first night together after months apart. What happens in the first ten minutes?","Situation: we’re caught in the rain under one umbrella. What do you do?","Situation: I take your hand and pull you close in a quiet corridor. What do you whisper?"],
+ D:["Act out our first hug with your arms around yourself.","Plan our reunion day out loud, hour by hour.","Draw a quick heart on paper and show the camera.","Tell me one thing you’ll cook or order for us.","Describe our first kiss at the reunion, slowly, with just your words."],
+ B:{q:"Our reunion: which scene is it?",o:[["✈️","Airport run and a big hug","How long are you holding on before you let me go?"],["🌹","A surprise at the door","What are you wearing, and what’s your first line?"],["🌆","A slow evening walk, hands held","Where are we walking, and what are we talking about?"],["🍷","A candlelit dinner for two","Who’s getting nervous first? Be honest."]]}},
+{n:"No More Hiding",e:"❤️‍🔥",
+ T:["What’s something you’ve wanted to tell me but were too shy to say?","What do you want us to be like a year from now?","What’s one thing you’re scared to ask me, and what is it?","What do I do that makes you feel completely safe?","When did you know this was real?","What’s a secret wish you have for us?","What’s your biggest fantasy about us that you’ve been shy to share? Say as much as you’re comfortable with.","What kind of touch makes you melt the most?","What would our perfect night alone together look like, start to finish?"],
+ D:["Tell me three things you love about me, looking straight at the camera.","Say “I choose you” and mean it.","Share your honest favourite thing about us, no jokes.","Hold the camera gaze for 10 seconds without laughing.","Tell me, slowly, what you’d want to do with me if we had one whole night together.","Say the thing you’d whisper right before kissing me."],
+ B:{q:"What do you want me to know right now?",o:[["💞","I’m falling for you more","What made you fall a little more recently?"],["🫶","I need you close","What would make this distance feel smaller this week?"],["🔥","I can’t wait for you","Tell me the one thing you’re most impatient for."],["🥹","I’m grateful for you","What’s one thing I did that you’ll never forget?"]]}}
+];
+const X=[
+["Situation: I’m sitting next to you and our knees touch. What do you do?","What’s the boldest thing you’d want me to say to you right now?","Which of my looks makes your heart skip the most?"],
+["Situation: I lean in close and whisper in your ear. What do you hope I say?","Situation: we’re alone in a lift and the doors close. What happens?","What’s the naughtiest thing you’ve thought about me this week?","Where do you want my lips to linger first?"],
+["Situation: you wake up and I’m right beside you. How do we start the morning?","Situation: a slow dance in the dark, candles only. How close do we dance?","What’s the hottest moment you’ve imagined with me?","Which part of you wants my touch the most right now?"],
+["Situation: our first night together, the door closes behind us. What’s the very first thing you do?","Situation: I whisper that I can’t wait any longer. How do you answer?","Situation: candlelit dinner, and I trace my finger across your hand. What are you thinking?","What would you want me to wear, or not wear, when we finally meet?"],
+["What fantasy about us makes you blush the hardest?","Situation: a whole weekend alone, no plans, no phones. How do we spend it?","What’s the most daring thing you’d want to try with me, in a way that feels safe for us both?","What would you do if I kissed your neck, slowly, right now?","What do you crave from me tonight, in your own words?"]];
+X.forEach((a,i)=>L[i].T.push(...a));
+const CH=["🎙️ Send a 10-second voice note.","📸 Send a picture with your cutest smile.","💌 Tell your partner something you’ve never said on a call.","📱 Look into the camera for 10 seconds without laughing.","❤️ Describe what you want our first reunion date to look like."];
+let G=null,me=null,peer=null,conn=null,mode=null;
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cur=()=>G.turn%2,nm=i=>G.names[i];
+const actor=()=>G.scr==="follow"?1-cur():cur();
+const canAct=w=>mode!=="on"||w===me;
+const newG=n=>({scr:"level",lvl:0,step:0,turn:0,names:n,used:{},text:"",kind:"",sur:false,opt:null});
+function bar(){return '<div class="bar">'+L.map((_,i)=>'<i class="'+(i<=G.lvl?"on":"")+'"></i>').join("")+"</div>"}
+function draw(m){const k=G.lvl+m,a=L[G.lvl][m],u=G.used[k]||(G.used[k]=[]);
+ let c=a.filter((_,i)=>!u.includes(i));if(!c.length){u.length=0;c=a}
+ const t=c[Math.floor(Math.random()*c.length)];u.push(a.indexOf(t));return t}
+function adv(){G.step++;const s=G.step;
+ if(s<=6)G.scr="pick";else if(s===7)G.scr="branch";
+ else if(s===8){G.scr="chal";G.text=CH[Math.floor(Math.random()*CH.length)]}
+ else if(G.lvl<4){G.lvl++;G.step=0;G.scr="level"}else G.scr="end"}
+function apply(a){
+ if(a.a==="go"){G.step=0;adv()}
+ else if(a.a==="pick"){const m="T";G.sur=false;G.kind=m;G.text=draw(m);G.scr="card"}
+ else if(a.a==="done"){G.turn++;adv()}
+ else if(a.a==="br"){G.opt=L[G.lvl].B.o[a.v];G.scr="follow"}
+ else if(a.a==="again"){G=newG(G.names)}}
+function push(){if(mode==="on"&&me===0&&conn&&conn.open)conn.send({t:"s",G})}
+function doAct(a){if(mode==="on"&&me===1)conn.send({t:"a",a});else{apply(a);push();render()}}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)doAct({a:b.dataset.a,v:b.dataset.v})});
+function note(t){app.innerHTML='<div class="card c"><div class="big">💌</div><p class="q">'+t+'</p><div class="row"><button onclick="location.reload()">Back</button></div></div>'}
+const lost=()=>note("The connection dropped. Refresh both pages and rejoin with the same code.");
+
+function render(){
+ if(!G)return start();
+ const who=actor(),can=canAct(who),label=(mode==="on"&&can)?"Your turn 💕":esc(nm(who));
+ const wait='<p class="c muted">Waiting for '+esc(nm(who))+' 💗</p>';
+ const btns=h=>can?'<div class="row">'+h+"</div>":wait;
+ const dn='<button data-a="done">Done 💞</button><button class="ghost" data-a="done">Skip</button>';
+ const l=L[G.lvl];let h="";
+ if(G.scr==="level")h=bar()+'<div class="card c"><div class="big">'+l.e+'</div><span class="tag">Level '+(G.lvl+1)+' of 5</span><h2>'+l.n+'</h2><p class="muted">Take turns. '+esc(nm(cur()))+' goes first.</p>'+btns('<button data-a="go">Let’s go</button>')+"</div>";
+ else if(G.scr==="pick")h=bar()+'<div class="card c"><div class="who">'+label+'</div><h2>Ready for your truth? 😏</h2>'+btns('<button data-a="pick" data-v="T">Give me a truth 💋</button>')+"</div>";
+ else if(G.scr==="card")h=bar()+'<div class="card"><div class="who">'+label+'</div><span class="tag">'+(G.kind==="T"?"Truth":"Dare")+(G.sur?" · surprise":"")+'</span><div class="q">'+esc(G.text)+"</div>"+btns(dn)+"</div>";
+ else if(G.scr==="branch"){const b=l.B;h=bar()+'<div class="card"><div class="who">'+label+'</div><span class="tag">Your answer changes the game</span><div class="q">'+esc(b.q)+"</div>"+(can?b.o.map((o,i)=>'<button class="opt" data-a="br" data-v="'+i+'">'+o[0]+" "+esc(o[1])+"</button>").join("")+'<div class="row"><button class="ghost" data-a="done">Skip</button></div>':wait)+"</div>"}
+ else if(G.scr==="follow")h=bar()+'<div class="card c"><div class="big">'+G.opt[0]+'</div><p class="muted">'+esc(nm(cur()))+' chose: '+esc(G.opt[1])+'</p><div class="who">'+label+'</div><div class="q">'+esc(G.opt[2])+"</div>"+btns(dn)+"</div>";
+ else if(G.scr==="chal")h=bar()+'<div class="card c"><span class="tag">Long-distance challenge</span><div class="big">💌</div><div class="who">'+label+'</div><div class="q">'+esc(G.text)+"</div>"+btns(dn)+"</div>";
+ else h='<div class="card c"><div class="big">🌙💋</div><h2>That’s the game, '+esc(nm(0))+' &amp; '+esc(nm(1))+'</h2><p class="q">“The game is over, but I’m still waiting for my favourite person. Now come on… I want my goodnight kiss. 💋”</p><div class="row"><button data-a="again">Play again</button></div></div>';
+ app.innerHTML=h}
+
+function start(){
+ app.innerHTML='<div class="card"><div class="big">💋</div><h1>Miles Apart,<br>Sparks On</h1><p class="c muted">A long-distance couples’ game. Play together from two devices, take turns, and skip anything you like.</p><p class="c">“Different places, same butterflies. Ready? 😉”</p><label>Your name</label><input id="a" placeholder="Your name"><div class="row"><button id="host">Create a room 💌</button></div><p class="c muted" style="margin:18px 0 4px">or join your partner’s room</p><input id="code" placeholder="Room code" maxlength="5" style="text-align:center;text-transform:uppercase;letter-spacing:.2em"><div class="row" style="margin-top:0"><button id="join">Join 💗</button></div><div class="row"><button class="ghost" id="loc">Play on one device (video call)</button></div></div>';
+ const name=()=>document.getElementById("a").value.trim()||"Me";
+ host.onclick=()=>hostRoom(name());
+ join.onclick=()=>joinRoom(name(),code.value.trim().toUpperCase());
+ loc.onclick=()=>{const n=name();mode="loc";G=newG([n,n==="Me"?"Shikha":"Partner"]);render()}}
+function hostRoom(n){
+ if(typeof Peer==="undefined")return note("Couldn’t load the connection library. Check your internet and try again.");
+ const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let c="";for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];
+ peer=new Peer("sparks-"+c);me=0;
+ peer.on("open",()=>{app.innerHTML='<div class="card c"><div class="big">💌</div><p class="muted">Send this code to your partner:</p><h1 style="letter-spacing:.2em">'+c+'</h1><p class="muted">Waiting for them to join…</p></div>'});
+ peer.on("error",e=>{if(e.type==="unavailable-id")hostRoom(n);else note("Couldn’t start the room. Please refresh and try again.")});
+ peer.on("connection",k=>{conn=k;mode="on";
+  k.on("data",d=>{if(d.t==="hello"){if(!G)G=newG([n,d.n]);else G.names[1]=d.n;push();render()}else if(d.t==="a"){apply(d.a);push();render()}});
+  k.on("close",lost)})}
+function joinRoom(n,c){
+ if(typeof Peer==="undefined")return note("Couldn’t load the connection library. Check your internet and try again.");
+ if(c.length<5)return note("Enter the 5-letter room code your partner sent you.");
+ peer=new Peer();
+ peer.on("open",()=>{conn=peer.connect("sparks-"+c,{reliable:true});
+  conn.on("open",()=>{mode="on";me=1;conn.send({t:"hello",n:n})});
+  conn.on("data",d=>{if(d.t==="s"){G=d.G;render()}});
+  conn.on("close",lost)});
+ peer.on("error",()=>note("Couldn’t find that room. Check the code and ask your partner to keep their page open."))}
+const H=document.getElementById("hearts");
+for(let i=0;i<16;i++){const s=document.createElement("span");s.textContent=["💗","💖","💕","❤️"][i%4];s.style.left=Math.random()*100+"%";s.style.fontSize=14+Math.random()*20+"px";s.style.animationDuration=9+Math.random()*10+"s";s.style.animationDelay=-Math.random()*12+"s";H.appendChild(s)}
+(function(){let r="";for(let i=0;i<46;i++){const x=88+Math.random()*226,y=80+Math.random()*60,d=-Math.random()*1.2;r+='<line class="rn" x1="'+x+'" y1="'+y+'" x2="'+(x-3)+'" y2="'+(y+16)+'" style="animation-delay:'+d+'s;animation-duration:'+(.6+Math.random()*.6)+'s"/>'}
+document.getElementById("rain").innerHTML=r;
+let c="";[[316,610,1.2],[344,610,1.2],[40,770,1],[130,785,.9],[230,772,1],[372,775,.9],[10,740,.8]].forEach(([x,y,k],i)=>{const d=-Math.random();
+c+='<circle class="gl" cx="'+x+'" cy="'+(y-10)+'" r="'+(70*k)+'" fill="url(#glow)" style="animation-delay:'+d+'s"/><g transform="translate('+x+' '+y+') scale('+k+')"><rect x="-4" y="0" width="8" height="'+(i<2?38:22)+'" rx="1" fill="#f3e2c8"/><path class="fl" d="M0 -17C-7 -7 -5 0 0 0C5 0 7 -7 0 -17Z" fill="#ffd27a" style="animation-delay:'+d+'s"/></g>'});
+document.getElementById("cds").innerHTML=c})();
+start();
+</script>
+</body>
+</html>
